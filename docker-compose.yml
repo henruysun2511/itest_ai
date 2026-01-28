@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  face-recognition-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+    environment:
+      - DEBUG=True
+      - TOLERANCE=0.6
+      - MODEL=hog
+    command: python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
