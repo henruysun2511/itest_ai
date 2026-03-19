@@ -152,18 +152,20 @@ async def extract_multiple_embeddings(image: UploadFile = File(...)):
 @router.post("/compare", response_model=ComparisonResponse)
 async def compare_with_embedding(
     image: UploadFile = File(...),
+    
     request_data: str = Form(...)
 ):
     """
     So sánh ảnh hiện tại với embedding đã đăng ký
     """
+    
     try:
         data = json.loads(request_data)
     except json.JSONDecodeError:
         raise HTTPException(status_code=400, detail="Invalid JSON format")
     
     registered_embedding = data.get('registered_embedding')
-    tolerance = data.get('tolerance', settings.DEFAULT_TOLERANCE)
+    tolerance = data.get('tolerance', settings.STRICT_TOLERANCE)
     
     if not registered_embedding:
         raise HTTPException(status_code=400, detail="Thiếu registered_embedding")
