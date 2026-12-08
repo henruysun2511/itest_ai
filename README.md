@@ -212,3 +212,5 @@ curl -X POST "http://localhost:8000/api/faces/detect" \
 - [ ] Docker support
 
 # Api_Face
+
+# itest_ai
